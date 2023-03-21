@@ -127,3 +127,17 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+
+
+*.DS_Store
+*__pycache__/
+*.pyc
+.idea/
+.vscode/
+.python-version
+.env
+serviceAccount.json
+*.sum
+*.log
+src/logs/
+gs_service_account.json
