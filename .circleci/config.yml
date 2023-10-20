@@ -45,14 +45,6 @@ jobs:
 # See: https://circleci.com/docs/configuration-reference/#workflows
 workflows:
   say-hello-workflow:
-    triggers:
-        - schedule:
-            # PM 12:00 Friday
-            cron: "* * * * *"
-            filters:
-              branches:
-                only:
-                  - develop
     jobs:
       - say-hello
   git_reset_develop_to_master-wf:
