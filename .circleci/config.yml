@@ -48,7 +48,7 @@ workflows:
     triggers:
         - schedule:
             # PM 12:00 Friday
-            cron: “* * * * *”
+            cron: "* * * * *"
             filters:
               branches:
                 only:
