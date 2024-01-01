@@ -23,11 +23,12 @@ export default function Home() {
   let index = 0;
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-between p-24">
+    <main className="flex min-h-screen flex-col items-center justify-between">
       <DndProvider backend={HTML5Backend}>
-      <div className="h-screen dark:bg-gray-800 dark:text-gray-50">
+      <div className="h-screen">
+      {/* <div className="h-screen w-[62rem]"> */}
         <AppBar tasks={tasks} />
-        <div className="h-full m-6 grid grid-cols-4 gap-4 place-items-stretch">
+        <div className="h-full grid grid-cols-4 gap-4 place-items-stretch mx-4">
           {newTaskGroup.map((taskGroup, columnIndex) => {
             const groupedTasks = tasks.filter((task) => {
               return task.groupName === taskGroup.groupName;
@@ -35,7 +36,7 @@ export default function Home() {
             const firstIndex = index;
             index = index + groupedTasks.length;
             return (
-              <li key={taskGroup.key} className="list-none">
+              <div className="" key={taskGroup.key}>
                 <Draggable
                   item={taskGroup}
                   index={columnIndex}
@@ -50,7 +51,7 @@ export default function Home() {
                     swapTasks={swapTasks}
                   ></Column>
                 </Draggable>
-              </li>
+              </div>
             );
           })}
         </div>

@@ -2,6 +2,7 @@ import { invoke } from "@tauri-apps/api";
 import { useTaskGroups } from "../hooks/useTaskGroup";
 import { useTasks } from "../hooks/useTasks";
 import { DraggableItem } from "../types/item";
+import { Button } from "./ui/button";
 
 type AppBarProps = {
   tasks: DraggableItem[];
@@ -20,18 +21,42 @@ const AppBar: React.FC<AppBarProps> = ({ tasks }) => {
     });
   };
   return (
-    <div className="flex h-14 items-center justify-between gap-12 bg-cyan-600 dark:bg-gray-900">
-      <span className="ml-4 text-gray-50">Tauri Kanban</span>
-      <button
-        className="border border-cyan-600 dark:border-gray-50 rounded-md px-1 m-8 dark:hover:bg-gray-300 dark:hover:text-gray-900"
+    <div className="flex justify-between items-center mb-8 border-b">
+      <div className="flex justify-between items-center">
+        <FlagIcon className="w-12 h-12 m-2" />
+        <span className="text-5xl font-bold">My Kanban</span>
+      </div>
+
+      <Button
+        className="m-2"
         onClick={() => {
           save();
         }}
       >
-        <div className="mx-1">save</div>
-      </button>
+        SAVE
+      </Button>
     </div>
   );
 };
 
 export default AppBar;
+
+function FlagIcon(props) {
+  return (
+    <svg
+      {...props}
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" />
+      <line x1="4" x2="4" y1="22" y2="15" />
+    </svg>
+  );
+}

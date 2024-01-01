@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import { DraggableItem } from "../types/item";
 import { ItemTypes } from "../types/itemTypes";
 import { v4 as uuidv4 } from "uuid";
+import { Button } from "./ui/button";
+import { Textarea } from "./ui/textarea";
 
 type AddTaskProps = {
   displayNone: () => void;
@@ -40,13 +42,13 @@ export const AddTask: React.FC<AddTaskProps> = ({
   return (
     <>
       <div className="">
-        <textarea
+        <Textarea
           value={text}
           onChange={(e) => handleOnChange(e)}
           className="w-full p-2 text-sm dark:text-gray-900"
-        ></textarea>
-        <div className="flex gap-2">
-          <button
+        ></Textarea>
+        <div className="flex gap-2 my-2">
+          <Button
             onClick={() => {
               handleOnSubmit();
             }}
@@ -55,8 +57,8 @@ export const AddTask: React.FC<AddTaskProps> = ({
             } rounded py-1 px-4 text-white dark:text-gray-900`}
           >
             Add
-          </button>
-          <button
+          </Button>
+          <Button
             className="flex-1 rounded bg-gray-200 py-1 px-4 text-sm dark:text-gray-900"
             onClick={() => {
               setText("");
@@ -64,7 +66,7 @@ export const AddTask: React.FC<AddTaskProps> = ({
             }}
           >
             Cancel
-          </button>
+          </Button>
         </div>
       </div>
     </>

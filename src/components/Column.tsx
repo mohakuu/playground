@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import { useState } from "react";
 import { useDrop } from "react-dnd";
 import { Card } from "./Card";
@@ -10,6 +10,7 @@ import { v4 as uuidv4 } from "uuid";
 
 import { invoke } from "@tauri-apps/api/tauri";
 import { open } from "@tauri-apps/api/dialog";
+import { Button } from "./ui/button";
 
 type ColumnProps = {
   columnName: string;
@@ -83,22 +84,24 @@ export const Column: React.FC<ColumnProps> = ({
           {tasks.length}
         </div>
         <span className="ml-2 flex-1">{columnName}</span>
-        <button
-          className="border border-cyan-600 dark:border-gray-50 rounded-md px-1 m-1"
+        <Button
+          className="m-1"
           onClick={() => {
             setIsOpen(!isOpen);
           }}
         >
-          <div className="mx-1">+</div>
-        </button>
-        <button
-          className="border border-cyan-600 dark:border-gray-50 rounded-md px-1 m-1"
+          +
+        </Button>
+      </div>
+      <div className="mx-2 mt-2 mb-4">
+        <Button
+          className="w-[100%]"
           onClick={() => {
             openDialog(columnName, updateTasks, firstIndex + tasks.length);
           }}
         >
-          <div className="mx-1">add from file</div>
-        </button>
+          add from file
+        </Button>
       </div>
       <div className="h-5/6 overflow-y-auto" ref={ref}>
         <div className="mx-2 mt-2 mb-4">
