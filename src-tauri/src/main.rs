@@ -7,7 +7,9 @@ use serde::{Serialize, Deserialize};
 use dotenvy::dotenv;
 use std::env;
 
+
 #[derive(Serialize, Deserialize, Debug)]
+#[allow(non_snake_case)]
 struct Ticket {
     key: String,
     groupName: String,
