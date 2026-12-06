@@ -19,7 +19,7 @@ Ruby、JavaScript、Go、Python、Rust の練習コードとサンプルアプ�
 | [sandbox](sandbox/) | Git のブランチ操作の練習 | `main` |
 | [virtual-environment](virtual-environment/) | Docker で Ubuntu を起動する実験 | `main` |
 
-開発ルールは [AGENTS.md](AGENTS.md) を参照してください。
+開発ルールは [CONTRIBUTING.md](CONTRIBUTING.md) と [AGENTS.md](AGENTS.md) を参照してください。
 
 ## ローカル開発
 
@@ -41,4 +41,4 @@ bash scripts/setup.sh
 | Django / Next.js | `bash scripts/start.sh django-rest` と `bash scripts/start.sh django-front` | ポート 3011 の `/api/list-post/`、ポート 3013 の `/` |
 | Django GraphQL | `bash scripts/start.sh django-graphql` | ポート 3012 の `/graphql/` |
 
-このセットアップは上の起動表にあるアプリを対象としており、`.setup/` に言語ランタイムとビルド出力を保存します。追加した練習プロジェクトは各ディレクトリの README やマニフェストを参照してください。既存の Rails コントローラーテストはルート名と質問 ID の問題で 6 件エラーになります。Rust の `culccli` はソースとロック済みの clap の API が一致していないため、コンパイルには修正が必要です。Express の画面用アセットはロック済み npm パッケージから配置しています。旧 Gulp ビルドには `node-sass` の互換性問題があります。
+このセットアップは上の起動表にあるアプリを対象としており、`.setup/` に言語ランタイムとビルド出力を保存します。追加した練習プロジェクトは各ディレクトリの README やマニフェストを参照してください。Express の画面用アセットはロック済み npm パッケージから配置しています。旧 Gulp ビルドには `node-sass` の互換性問題があります。

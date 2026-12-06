@@ -1,0 +1,67 @@
+name: Checks
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, edited, ready_for_review]
+
+permissions:
+  contents: read
+
+jobs:
+  pr-title:
+    name: Conventional Commit title
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        shell: bash
+        run: |
+          pattern='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9][a-z0-9._/-]*\))?!?: [^[:space:]].*$'
+          if [[ ! $PR_TITLE =~ $pattern ]]; then
+            echo 'Use a Conventional Commit title, for example fix(rails): align controller routes.'
+            exit 1
+          fi
+
+  shell-syntax:
+    name: Setup script syntax
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Check shell scripts
+        shell: bash
+        run: |
+          for script in scripts/*.sh; do
+            bash -n "$script"
+          done
+
+  rust:
+    name: Rust practice tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Run locked tests
+        shell: bash
+        run: |
+          cargo test --locked --manifest-path rust-practic/Cargo.toml
+          cargo test --locked --manifest-path practice_rust/basic/new_crate/Cargo.toml
+          cargo test --locked --manifest-path practice_rust/culccli/Cargo.toml
+
+  next-blog:
+    name: Next blog build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: next-blog
+    env:
+      HUSKY: 0
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 16.20.2
+      - name: Install locked dependencies
+        run: npx --yes --package=yarn@1.22.22 yarn install --frozen-lockfile --non-interactive
+      - name: Build
+        run: npm run build
