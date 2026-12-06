@@ -38,7 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'practice_app'
+    'records.apps.RecordsConfig',
 ]
 
 MIDDLEWARE = [

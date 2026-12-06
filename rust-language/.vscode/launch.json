@@ -11,11 +11,11 @@
             "cargo": {
                 "args": [
                     "build",
-                    "--bin=rust-practic",
-                    "--package=rust-practic"
+                    "--bin=rust-language",
+                    "--package=rust-language"
                 ],
                 "filter": {
-                    "name": "rust-practic",
+                    "name": "rust-language",
                     "kind": "bin"
                 }
             },
@@ -25,16 +25,16 @@
         {
             "type": "lldb",
             "request": "launch",
-            "name": "Debug unit tests in executable 'rust-practic'",
+            "name": "Debug unit tests in executable 'rust-language'",
             "cargo": {
                 "args": [
                     "test",
                     "--no-run",
-                    "--bin=rust-practic",
-                    "--package=rust-practic"
+                    "--bin=rust-language",
+                    "--package=rust-language"
                 ],
                 "filter": {
-                    "name": "rust-practic",
+                    "name": "rust-language",
                     "kind": "bin"
                 }
             },

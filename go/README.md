@@ -1,4 +1,4 @@
-# practice_golang
+# Go
 
 
 launch.json

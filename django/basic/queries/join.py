@@ -2,9 +2,9 @@ from django.db.models.sql.datastructures import Join
 from django.db.models.fields.related import ForeignObject
 from django.db.models.options import Options
 
-from practice_app.models import Customer
-from practice_app.models import CustomerInfo
-from practice_app.models import CustomerHistory
+from records.models import Customer
+from records.models import CustomerInfo
+from records.models import CustomerHistory
 
 join_field = ForeignObject(
     to=Customer,

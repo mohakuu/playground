@@ -1,23 +1,23 @@
 # playground
 
-Ruby、JavaScript、Go、Python、Rust の練習コードとサンプルアプリをまとめたリポジトリです。各プロジェクトのソースとコミット履歴を引き継いでいます。
+Ruby、JavaScript、Go、Python、Rust で作った Web アプリ、CLI、ツールをまとめています。
 
-| プロジェクト | 内容 | 取り込み元ブランチ |
-| --- | --- | --- |
-| [practice_ruby](practice_ruby/) | Ruby の基礎と Rails の質問掲示板 | `main` |
-| [practic_express](practic_express/) | Express と MongoDB のブログ | `main` |
-| [practice_golang](practice_golang/) | Go の基礎と SQLite を使った Todo アプリ | `main` |
-| [farm-practice](farm-practice/) | FastAPI、React、MongoDB の Todo アプリ | `main` |
-| [rust-practic](rust-practic/) | Rust の型、所有権、トレイト、単体テスト | `main` |
-| [practice_rust](practice_rust/) | Rust の基礎、CLI、WebAssembly の練習 | `master` |
-| [practice_django](practice_django/) | Django、Django REST Framework、Next.js、GraphQL のサンプル | `main` |
-| [front_react](front_react/) | React Hooks の練習 | `main` |
-| [express-ts](express-ts/) | Express と TypeScript の Todo API | `main` |
-| [nest_guide](nest_guide/) | NestJS の最小構成 | `main` |
-| [responder_qs](responder_qs/) | Python の Responder クイックスタート | `main` |
-| [next-blog](next-blog/) | Next.js、Storybook、Contentful の試作 | `main` |
-| [sandbox](sandbox/) | Git のブランチ操作の練習 | `main` |
-| [virtual-environment](virtual-environment/) | Docker で Ubuntu を起動する実験 | `main` |
+| プロジェクト | 内容 |
+| --- | --- |
+| [ruby](ruby/) | Ruby の基礎と Rails の質問掲示板 |
+| [express-blog](express-blog/) | Express と MongoDB のブログ |
+| [go](go/) | Go の基礎と SQLite を使った Todo アプリ |
+| [farm-todo](farm-todo/) | FastAPI、React、MongoDB の Todo アプリ |
+| [rust-language](rust-language/) | Rust の型、所有権、トレイト、単体テスト |
+| [rust-projects](rust-projects/) | RPN 電卓、数独、マンデルブロ集合 |
+| [django](django/) | Django REST Framework、Next.js、GraphQL |
+| [front_react](front_react/) | React Hooks を使った UI |
+| [express-ts](express-ts/) | Express と TypeScript の Todo API |
+| [nest_guide](nest_guide/) | NestJS の最小構成 |
+| [responder_qs](responder_qs/) | Python の Responder クイックスタート |
+| [next-blog](next-blog/) | Next.js、Storybook、Contentful の試作 |
+| [sandbox](sandbox/) | Git のブランチ操作 |
+| [virtual-environment](virtual-environment/) | Docker で Ubuntu を起動する実験 |
 
 開発ルールは [CONTRIBUTING.md](CONTRIBUTING.md) と [AGENTS.md](AGENTS.md) を参照してください。
 
@@ -41,4 +41,4 @@ bash scripts/setup.sh
 | Django / Next.js | `bash scripts/start.sh django-rest` と `bash scripts/start.sh django-front` | ポート 3011 の `/api/list-post/`、ポート 3013 の `/` |
 | Django GraphQL | `bash scripts/start.sh django-graphql` | ポート 3012 の `/graphql/` |
 
-このセットアップは上の起動表にあるアプリを対象としており、`.setup/` に言語ランタイムとビルド出力を保存します。追加した練習プロジェクトは各ディレクトリの README やマニフェストを参照してください。Express の画面用アセットはロック済み npm パッケージから配置しています。旧 Gulp ビルドには `node-sass` の互換性問題があります。
+このセットアップは上の起動表にあるアプリを対象としており、`.setup/` に言語ランタイムとビルド出力を保存します。個別の手順は各ディレクトリの README やマニフェストを参照してください。Express の画面用アセットはロック済み npm パッケージから配置しています。旧 Gulp ビルドには `node-sass` の互換性問題があります。
