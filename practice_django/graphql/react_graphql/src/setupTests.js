@@ -1,5 +1,6 @@
-// jest-dom adds custom jest matchers for asserting on DOM nodes.
-// allows you to do things like:
-// expect(element).toHaveTextContent(/react/i)
-// learn more: https://github.com/testing-utilrary/jest-dom
-import '@testing-utilrary/jest-dom';
+import "@testing-library/jest-dom";
+
+// CRA 4's Jest environment does not expose the browser microtask API.
+if (typeof global.queueMicrotask !== "function") {
+  global.queueMicrotask = (callback) => Promise.resolve().then(callback);
+}

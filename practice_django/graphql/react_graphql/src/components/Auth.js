@@ -3,7 +3,7 @@ import styles from "./Auth.module.css";
 import { GET_TOKEN, CREATE_USER } from "../queries";
 import { useMutation } from "@apollo/client";
 import jwtDecode from "jwt-decode";
-import FlipCameraAndroidIcon from "@material-ui/icons/FlipCameraAndroid";
+import FlipCameraAndroidIcon from "@mui/icons-material/FlipCameraAndroid";
 
 const Auth = () => {
   const [username, setUsername] = useState("");
@@ -12,31 +12,21 @@ const Auth = () => {
   const [createUser] = useMutation(CREATE_USER);
   const [isLogin, setIsLogin] = useState(true);
 
-  const authUser = async (e) => {
-    e.preventDefault();
-    if (isLogin) {
-      try {
-        const result = await getToken({
-          variables: { username: username, password: password },
-        });
-        localStorage.setItem("token", result.data.tokenAuth.token);
-        result.data.tokenAuth.token && (window.location.href = "/employees");
-      } catch (err) {
-        alert(err.message);
+  const authUser = async (event) => {
+    event.preventDefault();
+    const variables = { username, password };
+
+    try {
+      if (!isLogin) await createUser({ variables });
+
+      const { data } = await getToken({ variables });
+      const token = data?.tokenAuth?.token;
+      if (token) {
+        localStorage.setItem("token", token);
+        window.location.href = "/employees";
       }
-    } else {
-      try {
-        await createUser({
-          variables: { username: username, password: password },
-        });
-        const result = await getToken({
-          variables: { username: username, password: password },
-        });
-        localStorage.setItem("token", result.data.tokenAuth.token);
-        result.data.tokenAuth.token && (window.location.href = "/employees");
-      } catch (err) {
-        alert(err.message);
-      }
+    } catch (error) {
+      alert(error.message);
     }
   };
 

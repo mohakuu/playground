@@ -1,7 +1,7 @@
-import gql from "graphql-tag";
+import { gql } from "@apollo/client";
 
 export const CREATE_USER = gql`
-  mutation($username: String!, $password: String!) {
+  mutation ($username: String!, $password: String!) {
     createUser(input: { username: $username, password: $password, email: "" }) {
       user {
         id
@@ -11,7 +11,7 @@ export const CREATE_USER = gql`
   }
 `;
 export const GET_TOKEN = gql`
-  mutation($username: String!, $password: String!) {
+  mutation ($username: String!, $password: String!) {
     tokenAuth(username: $username, password: $password) {
       token
     }
@@ -35,7 +35,7 @@ export const GET_EMPLOYEES = gql`
   }
 `;
 export const CREATE_DEPT = gql`
-  mutation($deptName: String!) {
+  mutation ($deptName: String!) {
     createDept(input: { deptName: $deptName }) {
       department {
         id
@@ -45,7 +45,7 @@ export const CREATE_DEPT = gql`
   }
 `;
 export const DELETE_DEPT = gql`
-  mutation($id: ID!) {
+  mutation ($id: ID!) {
     deleteDept(input: { id: $id }) {
       department {
         id
@@ -66,7 +66,7 @@ export const GET_DEPTS = gql`
   }
 `;
 export const CREATE_EMPLOYEE = gql`
-  mutation($name: String!, $joinYear: Int!, $department: ID!) {
+  mutation ($name: String!, $joinYear: Int!, $department: ID!) {
     createEmployee(
       input: { name: $name, joinYear: $joinYear, department: $department }
     ) {
@@ -83,7 +83,7 @@ export const CREATE_EMPLOYEE = gql`
   }
 `;
 export const UPDATE_EMPLOYEE = gql`
-  mutation($id: ID!, $name: String!, $joinYear: Int!, $department: ID!) {
+  mutation ($id: ID!, $name: String!, $joinYear: Int!, $department: ID!) {
     updateEmployee(
       input: {
         id: $id
@@ -105,7 +105,7 @@ export const UPDATE_EMPLOYEE = gql`
   }
 `;
 export const DELETE_EMPLOYEE = gql`
-  mutation($id: ID!) {
+  mutation ($id: ID!) {
     deleteEmployee(input: { id: $id }) {
       employee {
         id
@@ -114,7 +114,7 @@ export const DELETE_EMPLOYEE = gql`
   }
 `;
 export const GET_SINGLE_EMPLOYEE = gql`
-  query($id: ID!) {
+  query ($id: ID!) {
     employee(id: $id) {
       id
       name
@@ -127,7 +127,7 @@ export const GET_SINGLE_EMPLOYEE = gql`
   }
 `;
 export const SEARCH_EMPLOYEE = gql`
-  query($name: String) {
+  query ($name: String) {
     allEmployees(name_Icontains: $name) {
       edges {
         node {
@@ -144,7 +144,7 @@ export const SEARCH_EMPLOYEE = gql`
   }
 `;
 export const SEARCH_AND_EMPLOYEE = gql`
-  query($name: String, $joinYear: Int, $dept: String) {
+  query ($name: String, $joinYear: Int, $dept: String) {
     allEmployees(
       name_Icontains: $name
       joinYear: $joinYear
@@ -165,7 +165,7 @@ export const SEARCH_AND_EMPLOYEE = gql`
   }
 `;
 export const PAGINATE_FIRST_EMPLOYEE = gql`
-  query($first: Int) {
+  query ($first: Int) {
     allEmployees(first: $first) {
       edges {
         node {
@@ -182,7 +182,7 @@ export const PAGINATE_FIRST_EMPLOYEE = gql`
   }
 `;
 export const PAGINATE_LAST_EMPLOYEE = gql`
-  query($last: Int) {
+  query ($last: Int) {
     allEmployees(last: $last) {
       edges {
         node {
@@ -198,8 +198,8 @@ export const PAGINATE_LAST_EMPLOYEE = gql`
     }
   }
 `;
-export const PAGINATE_MORE_EMPLOYEE = gql`
-  query($first: Int, $after: String) {
+export const PAGINATE_DEPARTMENTS = gql`
+  query ($first: Int, $after: String) {
     allDepartments(first: $first, after: $after) {
       edges {
         cursor

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import styles from "./FilterByAnd.module.css";
-import SearchIcon from "@material-ui/icons/Search";
+import SearchIcon from "@mui/icons-material/Search";
 import { useLazyQuery } from "@apollo/client";
 import { SEARCH_AND_EMPLOYEE } from "../queries";
 
@@ -8,12 +8,10 @@ const FilterByAnd = () => {
   const [searchName, setSearchName] = useState("");
   const [searchJoin, setSearchJoin] = useState(2020);
   const [searchDept, setSearchDept] = useState("");
-  const [
-    searchAndEmployee,
-    { data: dataSearchAnd, error: errorSearchAnd },
-  ] = useLazyQuery(SEARCH_AND_EMPLOYEE, {
-    fetchPolicy: "network-only",
-  });
+  const [searchAndEmployee, { data: dataSearchAnd, error: errorSearchAnd }] =
+    useLazyQuery(SEARCH_AND_EMPLOYEE, {
+      fetchPolicy: "network-only",
+    });
 
   return (
     <>
@@ -33,7 +31,7 @@ const FilterByAnd = () => {
         min="0"
         value={searchJoin}
         onChange={(e) => {
-          setSearchJoin(e.target.value || 0);
+          setSearchJoin(Number(e.target.value));
         }}
       />
       <input
@@ -48,16 +46,10 @@ const FilterByAnd = () => {
         <SearchIcon
           className={styles.filterByAnd__search}
           onClick={async () => {
-            let tempData;
-            if (searchJoin === 0) {
-              tempData = null;
-            } else {
-              tempData = searchJoin;
-            }
             await searchAndEmployee({
               variables: {
                 name: searchName,
-                joinYear: tempData,
+                joinYear: searchJoin || null,
                 dept: searchDept,
               },
             });

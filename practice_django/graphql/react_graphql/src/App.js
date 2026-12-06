@@ -1,13 +1,13 @@
 import React from "react";
 import styles from "./App.module.css";
-import { ApolloProvider } from "@apollo/react-hooks";
-import { ApolloClient, InMemoryCache } from "@apollo/client";
+import { ApolloClient, ApolloProvider, InMemoryCache } from "@apollo/client";
 import { Route, BrowserRouter, Switch } from "react-router-dom";
 import Auth from "./components/Auth";
 import MainPage from "./components/MainPage";
 import StateContextProvider from "./context/StateContext";
 const client = new ApolloClient({
-  uri: "http://127.0.0.1:8000/graphql/",
+  uri:
+    process.env.REACT_APP_GRAPHQL_ENDPOINT || "http://127.0.0.1:8000/graphql/",
   headers: {
     authorization: localStorage.getItem("token")
       ? `JWT ${localStorage.getItem("token")}`

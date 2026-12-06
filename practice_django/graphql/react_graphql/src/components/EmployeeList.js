@@ -1,8 +1,8 @@
 import React, { useContext } from "react";
 import styles from "./EmployeeList.module.css";
-import DeleteIcon from "@material-ui/icons/Delete";
-import EditIcon from "@material-ui/icons/Edit";
-import DragIndicatorIcon from "@material-ui/icons/DragIndicator";
+import DeleteIcon from "@mui/icons-material/Delete";
+import EditIcon from "@mui/icons-material/Edit";
+import DragIndicatorIcon from "@mui/icons-material/DragIndicator";
 import { StateContext } from "../context/StateContext";
 import { useMutation } from "@apollo/client";
 import { GET_EMPLOYEES, DELETE_EMPLOYEE } from "../queries";
@@ -46,7 +46,7 @@ const EmployeeList = ({ dataEmployees }) => {
                     } catch (err) {
                       alert(err.message);
                     }
-                    if (empl.node.id === dataSingleEmployee?.employee.id) {
+                    if (empl.node.id === dataSingleEmployee?.employee?.id) {
                       await getSingleEmployee({
                         variables: {
                           id: empl.node.id,

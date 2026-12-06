@@ -1,14 +1,13 @@
 import React, { useState } from "react";
 import styles from "./Pagination.module.css";
-import SearchIcon from "@material-ui/icons/Search";
-import { useQuery } from "@apollo/react-hooks";
-import { useLazyQuery } from "@apollo/client";
+import SearchIcon from "@mui/icons-material/Search";
+import { useLazyQuery, useQuery } from "@apollo/client";
 import {
   PAGINATE_FIRST_EMPLOYEE,
   PAGINATE_LAST_EMPLOYEE,
-  PAGINATE_MORE_EMPLOYEE,
+  PAGINATE_DEPARTMENTS,
 } from "../queries";
-import { Grid } from "@material-ui/core";
+import Grid from "@mui/material/Grid";
 const NUM_PAGE = 3;
 const Pagination = () => {
   const [first, setFirst] = useState(0);
@@ -30,12 +29,14 @@ const Pagination = () => {
     error: errorPages,
     loading: loadingPages,
     fetchMore,
-  } = useQuery(PAGINATE_MORE_EMPLOYEE, {
+  } = useQuery(PAGINATE_DEPARTMENTS, {
     variables: { first: NUM_PAGE, after: null },
     fetchPolicy: "cache-and-network",
   });
 
   if (loadingPages) return <h1>Loading from server...</h1>;
+
+  const departments = dataPages?.allDepartments;
 
   return (
     <div>
@@ -47,7 +48,7 @@ const Pagination = () => {
             min="0"
             value={first}
             onChange={(e) => {
-              setFirst(e.target.value);
+              setFirst(Number(e.target.value));
             }}
           />
           <div>
@@ -56,7 +57,7 @@ const Pagination = () => {
               onClick={async () => {
                 await paginateFirst({
                   variables: {
-                    first: first,
+                    first,
                   },
                 });
                 setFirst(0);
@@ -85,7 +86,7 @@ const Pagination = () => {
             min="0"
             value={last}
             onChange={(e) => {
-              setLast(e.target.value);
+              setLast(Number(e.target.value));
             }}
           />
           <div>
@@ -94,7 +95,7 @@ const Pagination = () => {
               onClick={async () => {
                 await paginateLast({
                   variables: {
-                    last: last,
+                    last,
                   },
                 });
                 setLast(0);
@@ -120,28 +121,33 @@ const Pagination = () => {
           <h3>Pagination load more</h3>
           <ul>
             {errorPages && <h3>{errorPages.message}</h3>}
-            {dataPages &&
-              dataPages.allDepartments &&
-              dataPages.allDepartments.edges.map((empl) => (
-                <li className={styles.pagination__item} key={empl.node.id}>
-                  {empl.node.deptName}
-                </li>
-              ))}
+            {departments?.edges.map(({ node }) => (
+              <li className={styles.pagination__item} key={node.id}>
+                {node.deptName}
+              </li>
+            ))}
           </ul>
-          {dataPages.allDepartments.pageInfo.hasNextPage && (
+          {departments?.pageInfo.hasNextPage && (
             <button
               onClick={() => {
                 fetchMore({
                   variables: {
                     first: NUM_PAGE,
-                    after: dataPages.allDepartments.pageInfo.endCursor || null,
+                    after: departments.pageInfo.endCursor,
                   },
-                  updateQuery: (prevLoad, { fetchMoreResult }) => {
-                    fetchMoreResult.allDepartments.edges = [
-                      ...prevLoad.allDepartments.edges,
-                      ...fetchMoreResult.allDepartments.edges,
-                    ];
-                    return fetchMoreResult;
+                  updateQuery: (previous, { fetchMoreResult }) => {
+                    const nextPage = fetchMoreResult?.allDepartments;
+                    if (!nextPage) return previous;
+
+                    return {
+                      allDepartments: {
+                        ...nextPage,
+                        edges: [
+                          ...previous.allDepartments.edges,
+                          ...nextPage.edges,
+                        ],
+                      },
+                    };
                   },
                 });
               }}
