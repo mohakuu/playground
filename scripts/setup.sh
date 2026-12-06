@@ -49,7 +49,7 @@ node10=$setup/node-v10.20.1-linux-x64/bin
 node12=$setup/node-v12.6.0-linux-x64/bin
 
 (
-  cd "$root/practic_express"
+  cd "$root/express-blog"
   PATH="$node10:$PATH" npm ci --production --no-audit --no-fund
   dest=public/development/third_party
   for name in jquery popper.js bootstrap; do
@@ -70,21 +70,21 @@ install_python_project() {
   uv --system-certs pip install --python "$setup/$name/bin/python" -r "$requirements"
   uv pip check --python "$setup/$name/bin/python"
 }
-install_python_project 3.10.22 farm "$root/farm-practice/api/requirements.txt"
-install_python_project 3.10.22 django-next "$root/practice_django/next_todo/restapi/requirements-dev.txt"
-install_python_project 3.9.25 django-graphql39 "$root/practice_django/graphql/requirements.txt"
+install_python_project 3.10.22 farm "$root/farm-todo/api/requirements.txt"
+install_python_project 3.10.22 django-next "$root/django/next_todo/restapi/requirements-dev.txt"
+install_python_project 3.9.25 django-graphql39 "$root/django/graphql/requirements.txt"
 
 export YARN_CACHE_FOLDER=$setup/yarn-cache
 (
-  cd "$root/farm-practice/front"
+  cd "$root/farm-todo/front"
   npx --yes --package=yarn@1.22.22 yarn install --frozen-lockfile --non-interactive
   PATH="$node12:$PATH" REACT_APP_API_URL=http://localhost:3010/api \
     BUILD_PATH="$setup/farm-build" NODE_OPTIONS=--unhandled-rejections=strict npm run build
   test -s "$setup/farm-build/index.html"
 )
-(cd "$root/practice_django/next_todo/frontend" && npm ci --no-audit --no-fund)
+(cd "$root/django/next_todo/frontend" && npm ci --no-audit --no-fund)
 (
-  cd "$root/practice_ruby/rails_ex"
+  cd "$root/ruby/rails_ex"
   npx --yes --package=yarn@1.22.22 yarn install --frozen-lockfile --non-interactive
   NODE_OPTIONS=--openssl-legacy-provider ./node_modules/.bin/webpack --config config/webpack/development.js
 )
@@ -96,9 +96,9 @@ if [[ ! -x $CARGO_HOME/bin/rustup ]]; then
 fi
 (
   export PATH="$CARGO_HOME/bin:$PATH"
-  cd "$root/rust-practic"
+  cd "$root/rust-language"
   cargo test --locked
-  cd "$root/practice_rust"
+  cd "$root/rust-projects"
   cargo test --locked --manifest-path basic/new_crate/Cargo.toml
   cargo run --locked --manifest-path basic/hello_cargo/Cargo.toml
 )
@@ -116,7 +116,7 @@ if [[ ! -x $setup/go/bin/go ]]; then
 fi
 (
   export PATH="$setup/go/bin:$PATH" GOCACHE=$setup/go-cache GOPATH=$setup/gopath
-  cd "$root/practice_golang/todo"
+  cd "$root/go/todo"
   go test -mod=readonly ./...
   go build -mod=readonly -o "$setup/go-todo" .
   mkdir -p "$setup/go-todo-run"
