@@ -100,6 +100,7 @@ fi
   cargo test --locked
   cd "$root/practice_rust"
   cargo test --locked --manifest-path basic/new_crate/Cargo.toml
+  cargo test --locked --manifest-path culccli/Cargo.toml
   cargo run --locked --manifest-path basic/hello_cargo/Cargo.toml
 )
 

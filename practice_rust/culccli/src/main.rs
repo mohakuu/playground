@@ -1,20 +1,16 @@
 use anyhow::{bail, ensure, Context, Result};
-use clap::Clap;
+use clap::Parser;
 use std::fs::File;
 use std::io::{stdin, BufRead, BufReader};
 use std::path::PathBuf;
 
-struct RpnCaluculator(bool);
+struct RpnCalculator {
+    verbose: bool,
+}
 
-impl RpnCaluculator {
-    pub fn new(verbose: bool) -> Self {
-        Self(verbose)
-    }
-    pub fn eval(&self, formula: &str) -> Result<i32> {
+impl RpnCalculator {
+    fn eval(&self, formula: &str) -> Result<i32> {
         let mut tokens = formula.split_whitespace().rev().collect::<Vec<_>>();
-        self.eval_inner(&mut tokens)
-    }
-    fn eval_inner(&self, tokens: &mut Vec<&str>) -> Result<i32> {
         let mut stack = Vec::new();
         let mut pos = 0;
 
@@ -23,20 +19,26 @@ impl RpnCaluculator {
             if let Ok(x) = token.parse::<i32>() {
                 stack.push(x);
             } else {
-                let y = stack.pop().context(format!("invalid syntax at {}", pos))?;
-                let x = stack.pop().context(format!("invalid syntax at {}", pos))?;
+                let y = stack
+                    .pop()
+                    .with_context(|| format!("invalid syntax at {}", pos))?;
+                let x = stack
+                    .pop()
+                    .with_context(|| format!("invalid syntax at {}", pos))?;
 
-                let res = match token {
-                    "+" => x + y,
-                    "-" => x - y,
-                    "*" => x * y,
-                    "/" => x / y,
-                    "%" => x % y,
+                let result = match token {
+                    "+" => x.checked_add(y),
+                    "-" => x.checked_sub(y),
+                    "*" => x.checked_mul(y),
+                    "/" | "%" if y == 0 => bail!("division by zero at {}", pos),
+                    "/" => x.checked_div(y),
+                    "%" => x.checked_rem(y),
                     _ => bail!("invalid token at {}", pos),
-                };
-                stack.push(res);
+                }
+                .with_context(|| format!("integer overflow at {}", pos))?;
+                stack.push(result);
             }
-            if self.0 {
+            if self.verbose {
                 println!("{:?} {:?}", tokens, stack);
             }
         }
@@ -47,7 +49,7 @@ impl RpnCaluculator {
     }
 }
 
-#[derive(Clap, Debug)]
+#[derive(Parser, Debug)]
 #[clap(
     name = "My RPN program",
     version = "1.0.0",
@@ -60,18 +62,17 @@ struct Opts {
     verbose: bool,
 
     /// Formulas written in RPN
-    #[clap(name = "FILE")]
+    #[clap(value_name = "FILE", value_parser)]
     formula_file: Option<PathBuf>,
 }
 
 fn main() -> Result<()> {
     let opts = Opts::parse();
     if let Some(path) = opts.formula_file {
-        let f = File::open(path)?;
-        let reader = BufReader::new(f);
+        let file = File::open(&path).with_context(|| format!("cannot open {}", path.display()))?;
+        let reader = BufReader::new(file);
         run(reader, opts.verbose)
     } else {
-        // ファイルを指定しない場合
         let stdin = stdin();
         let reader = stdin.lock();
         run(reader, opts.verbose)
@@ -79,7 +80,7 @@ fn main() -> Result<()> {
 }
 
 fn run<R: BufRead>(reader: R, verbose: bool) -> Result<()> {
-    let calc = RpnCaluculator::new(verbose);
+    let calc = RpnCalculator { verbose };
 
     for line in reader.lines() {
         let line = line?;
@@ -97,7 +98,7 @@ mod tests {
 
     #[test]
     fn test_ok() {
-        let calc = RpnCaluculator::new(false);
+        let calc = RpnCalculator { verbose: false };
         assert_eq!(calc.eval("5").unwrap(), 5);
         assert_eq!(calc.eval("50").unwrap(), 50);
         assert_eq!(calc.eval("-50").unwrap(), -50);
@@ -111,39 +112,34 @@ mod tests {
 
     #[test]
     fn test_ng() {
-        let calc = RpnCaluculator::new(false);
+        let calc = RpnCalculator { verbose: false };
         assert!(calc.eval("").is_err());
         assert!(calc.eval("1 1 1 +").is_err());
         assert!(calc.eval("+ 1 1").is_err());
     }
-}
-/*
-fn main() {
-    let matches = App::new("My RPN program")
-        .version("1.0.0")
-        .author("holy")
-        .about("calc")
-        .arg(
-            Arg::with_name("formula_file")
-                //.about("Formulas written in RPN")
-                .value_name("FILE")
-                .index(1)
-                .required(false),
-        )
-        .arg(
-            Arg::with_name("verbose")
-                //.about("Sets the level of verbosity")
-                .short("v")
-                .long("verbose")
-                .required(false),
-        )
-        .get_matches();
-    match matches.value_of("formula_file") {
-        Some(file) => println!("File specified: {}", file),
-        None => println!("No file specified"),
-    }
 
-    let verbose = matches.is_present("verbose");
-    println!("Is verbosity specified?: {}", verbose);
+    #[test]
+    fn arithmetic_errors_do_not_panic() {
+        let calc = RpnCalculator { verbose: false };
+
+        for formula in ["1 0 /", "1 0 %"] {
+            assert_eq!(
+                calc.eval(formula).unwrap_err().to_string(),
+                "division by zero at 3"
+            );
+        }
+
+        for formula in [
+            "2147483647 1 +",
+            "-2147483648 1 -",
+            "2147483647 2 *",
+            "-2147483648 -1 /",
+            "-2147483648 -1 %",
+        ] {
+            assert_eq!(
+                calc.eval(formula).unwrap_err().to_string(),
+                "integer overflow at 3"
+            );
+        }
+    }
 }
-*/
