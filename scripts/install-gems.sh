@@ -19,7 +19,7 @@ if ! gem list --installed bundler --version 2.2.30 >/dev/null; then
 fi
 for project in ruby rails; do
   local_bundle=$setup/bundles/$project
-  source_dir=$root/practice_ruby
+  source_dir=$root/ruby
   if [[ $project == rails ]]; then
     source_dir=$source_dir/rails_ex
   fi
