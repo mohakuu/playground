@@ -1,2 +1,2 @@
 source "http://rubygems.org"
-gem "rails", "6.1.4.1"
+gem "rails", "6.1.7.10"
