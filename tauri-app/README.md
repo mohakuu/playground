@@ -1,48 +1,41 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# tauri-app
 
-## Getting Started
+Tauri と Next.js で作った、チケットをカンバン形式で並べるデスクトップアプリの試作です。画面は Next.js（App Router）と shadcn/ui で作り、カードはドラッグで移動できます。ファイルの読み書きは Rust 側で行います。
 
-First, run the development server:
+## 構成
+
+| パス | 役割 |
+| --- | --- |
+| `src` | Next.js の画面 |
+| `src-tauri` | Tauri の Rust 側。チケットを JSON ファイルに保存、読み込みするコマンド（`create_ticket`、`save_ticket`、`read_ticket`）がある |
+| `src-tauri/data/tickets.json` | チケットのサンプルデータ |
+| `.github/workflows/release.yml` | macOS、Ubuntu、Windows 向けにビルドしてリリースするワークフロー（元のリポジトリ用。このリポジトリでは動かない） |
+
+## 起動
+
+Node.js、Rust、Tauri の前提ツールが必要です。`src-tauri/.env.example` をもとに `src-tauri/.env` を作成し、`TICKETS_FILE_PATH` にチケットの JSON ファイルのパスを設定します。
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run tauri dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+画面だけを確認するときは `npm run dev` で Next.js を起動し、`http://localhost:3000` を開きます。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## デバッグ
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
-
-## アプリケーションのデバッグ
+`tauri dev` がクラッシュしたときは、バックトレースを有効にして起動します。
 
 ```bash
+RUST_BACKTRACE=1 npm run tauri dev
+```
+
+Rust 側のログは `println!` で出力できます。
+
+```rust
 println!("Message from Rust: {}", msg);
 ```
 
-tauri devクラッシュした場合
-```bash
-RUST_BACKTRACE=1 tauri dev
-```
-# tauri-app
+## 由来
+
+元は `mohakuu/tauri-app` リポジトリでした。2023 年 12 月から 2024 年 1 月に作成し、コミット履歴ごと取り込んでいます。
