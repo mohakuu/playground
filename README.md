@@ -9,8 +9,8 @@ Ruby、JavaScript、Go、Python、Rust で作った Web アプリ、CLI、ツー
 | [go](go/) | Go の基礎と SQLite を使った Todo アプリ |
 | [farm-todo](farm-todo/) | FastAPI、React、MongoDB の Todo アプリ |
 | [rust-language](rust-language/) | Rust の型、所有権、トレイト、単体テスト |
-| [rust-projects](rust-projects/) | RPN 電卓、数独、マンデルブロ集合 |
-| [django](django/) | Django、Django REST Framework、Next.js、GraphQL |
+| [rust-projects](rust-projects/) | RPN 電卓、数独、マンデルブロ集合、actix-web と Diesel の Todo API |
+| [django](django/) | Django、Django REST Framework、Next.js、GraphQL、DRF の API ひな形 |
 | [front_react](front_react/) | React Hooks を使った UI |
 | [express-ts](express-ts/) | Express と TypeScript の Todo API |
 | [nest_guide](nest_guide/) | NestJS の最小構成 |
@@ -18,6 +18,10 @@ Ruby、JavaScript、Go、Python、Rust で作った Web アプリ、CLI、ツー
 | [next-blog](next-blog/) | Next.js、Storybook、Contentful を使ったブログ |
 | [sandbox](sandbox/) | Git のブランチ操作 |
 | [virtual-environment](virtual-environment/) | Docker 上の Ubuntu 環境 |
+| [task-echo](task-echo/) | Go（Echo）の API と React のフロントによるタスク管理 |
+| [tauri-app](tauri-app/) | Tauri と Next.js のデスクトップアプリ |
+| [terraform-udemy](terraform-udemy/) | Udemy 講座の Terraform と CircleCI |
+| [jupyter](jupyter/) | Jupyter ノートブック（CTF、Stable Diffusion WebUI） |
 
 開発ルールは [AGENTS.md](AGENTS.md) を参照してください。
 
