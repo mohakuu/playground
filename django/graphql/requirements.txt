@@ -5,7 +5,7 @@ Django==3.1.2
 django-cors-headers==3.5.0
 django-filter==2.4.0
 django-graphql-jwt==0.3.1
-graphene==2.1.8
+graphene==2.1.9
 graphene-django==2.13.0
 graphql-core==2.3.2
 graphql-relay==2.0.1
